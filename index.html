@@ -4,12 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b2118" />
+  <meta name="color-scheme" content="dark" />
   <title>Weihnachtsgeschenkquiz für Lisi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
+      color-scheme: dark;
       --bg-inner: #173d2d;
       --bg-mid: #0b2118;
       --bg-outer: #06130e;
@@ -238,8 +240,10 @@
       pointer-events: none;
     }
 
-    .wichtel-stage:focus-visible .wichtel-svg {
-      filter: drop-shadow(0 0 14px rgba(248, 213, 126, 0.85));
+    .wichtel-stage:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 6px;
+      border-radius: 24px;
     }
 
     .wichtel-svg {
@@ -248,7 +252,6 @@
       width: 100%;
       height: auto;
       display: block;
-      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.4));
       overflow: visible;
     }
 
@@ -1115,41 +1118,6 @@
 
       <button type="button" class="wichtel-stage" id="wichtel-btn" aria-label="Wichtel antippen für eine weitere Nachricht">
         <svg class="wichtel-svg" viewBox="0 0 240 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animierter Weihnachtswichtel, der Lisi fröhlich zuwinkt">
-          <defs>
-            <linearGradient id="hatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#e63946" />
-              <stop offset="65%" stop-color="#b91c2c" />
-              <stop offset="100%" stop-color="#871420" />
-            </linearGradient>
-            <linearGradient id="coatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#c92a38" />
-              <stop offset="100%" stop-color="#7f1622" />
-            </linearGradient>
-            <linearGradient id="trimGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#fffdf8" />
-              <stop offset="100%" stop-color="#eadbc2" />
-            </linearGradient>
-            <linearGradient id="beardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#ffffff" />
-              <stop offset="75%" stop-color="#f3ece0" />
-              <stop offset="100%" stop-color="#dfd4c0" />
-            </linearGradient>
-            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fff0b3" />
-              <stop offset="55%" stop-color="#f2c14e" />
-              <stop offset="100%" stop-color="#c79228" />
-            </linearGradient>
-            <radialGradient id="noseGrad" cx="35%" cy="32%" r="68%">
-              <stop offset="0%" stop-color="#ffe5d4" />
-              <stop offset="58%" stop-color="#e9a688" />
-              <stop offset="100%" stop-color="#cf8063" />
-            </radialGradient>
-            <linearGradient id="giftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#ffe89c" />
-              <stop offset="100%" stop-color="#d9a13b" />
-            </linearGradient>
-          </defs>
-
           <g class="sparkle s1" fill="#f8d57e">
             <path d="M36 62 L39 71 L48 74 L39 77 L36 86 L33 77 L24 74 L33 71 Z" />
           </g>
@@ -1180,82 +1148,108 @@
             <!-- Right waving arm + cozy pine-green mitten -->
             <g class="wichtel-wave-arm">
               <path d="M154 174 C174 166, 189 152, 193 134" stroke="#b91c2c" stroke-width="18" stroke-linecap="round" fill="none" />
-              <ellipse cx="192" cy="135" rx="10.5" ry="7" transform="rotate(14 192 135)" fill="url(#trimGrad)" />
+              <ellipse cx="192" cy="135" rx="10.5" ry="7" transform="rotate(14 192 135)" fill="#f8f1e4" />
+              <path d="M182 136 Q192 142 202 138" stroke="#e2d4bc" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="0.7" />
               <ellipse cx="196" cy="123" rx="10.2" ry="11.5" transform="rotate(12 196 123)" fill="#1f6344" />
               <ellipse cx="186" cy="126" rx="4.8" ry="6.2" transform="rotate(-28 186 126)" fill="#277552" />
               <path d="M199 116 Q203 121 201 127" stroke="#4aa57c" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.65" />
             </g>
 
-            <!-- Plump rounded red gnome coat -->
-            <path d="M80 156 C66 178, 63 210, 70 227 L170 227 C177 210, 174 178, 160 156 Z" fill="url(#coatGrad)" />
-            <!-- Subtle coat depth shadow -->
-            <path d="M148 164 C160 183, 163 206, 159 224 L170 224 C176 208, 173 178, 160 156 Z" fill="#5e0f18" opacity="0.28" />
+            <!-- Plump rounded red gnome coat (solid base + layered shading) -->
+            <path d="M80 156 C66 178, 63 210, 70 227 L170 227 C177 210, 174 178, 160 156 Z" fill="#b92030" />
+            <path d="M80 156 C68 176, 65 204, 71 224 L94 224 C86 204, 87 180, 96 158 Z" fill="#dc3b4b" opacity="0.24" />
+            <path d="M148 160 C160 181, 162 206, 157 224 L170 224 C176 208, 173 178, 160 156 Z" fill="#7d1420" opacity="0.45" />
             <!-- Cream fur bottom hem -->
-            <rect x="66" y="218" width="108" height="11" rx="5.5" fill="url(#trimGrad)" />
+            <rect x="66" y="218" width="108" height="11" rx="5.5" fill="#f8f1e4" />
+            <rect x="67" y="224" width="106" height="5" rx="2.5" fill="#e2d4bc" opacity="0.7" />
 
             <!-- Tiny wrapped golden Christmas gift + left arm holding it -->
             <g id="gift-and-arm">
               <path d="M83 170 C67 177, 59 190, 62 201" stroke="#9d1b28" stroke-width="17" stroke-linecap="round" fill="none" />
               <g transform="rotate(-8 70 198)">
-                <rect x="53" y="185" width="34" height="27" rx="4" fill="url(#giftGrad)" stroke="#b88424" stroke-width="1" />
+                <rect x="53" y="185" width="34" height="27" rx="4" fill="#f2c154" stroke="#b88424" stroke-width="1" />
+                <path d="M74 185 H83 A4 4 0 0 1 87 189 V208 A4 4 0 0 1 83 212 H57 A4 4 0 0 1 54 210 Q74 209 74 185 Z" fill="#d49b2d" opacity="0.45" />
                 <rect x="67.5" y="185" width="5" height="27" fill="#c92a38" />
                 <rect x="53" y="196" width="34" height="5" fill="#c92a38" />
-                <!-- Cute bow on top -->
                 <ellipse cx="64" cy="182.5" rx="6" ry="3.6" transform="rotate(-24 64 182.5)" fill="none" stroke="#d62839" stroke-width="3" />
                 <ellipse cx="76" cy="182.5" rx="6" ry="3.6" transform="rotate(24 76 182.5)" fill="none" stroke="#d62839" stroke-width="3" />
                 <circle cx="70" cy="184" r="2.6" fill="#e63946" />
               </g>
-              <!-- Left mitten cuddling the side of the gift -->
               <ellipse cx="56" cy="203" rx="8.5" ry="7.2" transform="rotate(-12 56 203)" fill="#1f6344" />
-              <circle cx="57" cy="197" r="6.8" fill="url(#trimGrad)" />
+              <circle cx="57" cy="197" r="6.8" fill="#f8f1e4" />
+              <path d="M51.5 199 Q57 204 62.5 199" stroke="#e2d4bc" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7" />
             </g>
 
-            <!-- Lush full seamless white beard (starts high behind the hat cuff!) -->
+            <!-- Lush full seamless white beard (solid base + layered shading) -->
             <path d="M76 114
                      C66 138, 66 176, 86 196
                      C98 208, 110 212, 120 214
                      C130 212, 142 208, 154 196
                      C174 176, 174 138, 164 114 Z"
-                  fill="url(#beardGrad)" />
+                  fill="#fcf9f3" />
+            <!-- Soft lower beard contour shading -->
+            <path d="M74 166
+                     C75 180, 81 191, 86 196
+                     C98 208, 110 212, 120 214
+                     C130 212, 142 208, 154 196
+                     C159 191, 165 180, 166 166
+                     C159 183, 145 198, 120 202
+                     C95 198, 81 183, 74 166 Z"
+                  fill="#e9dfcd" opacity="0.65" />
             <!-- Soft cast shadow from hat cuff onto beard -->
-            <path d="M72 117 Q120 109 168 117 L166 132 Q120 123 74 132 Z" fill="#cbbca4" opacity="0.44" />
+            <path d="M72 117 Q120 109 168 117 L166 132 Q120 123 74 132 Z" fill="#cfc0a8" opacity="0.48" />
             <!-- Gentle curved beard flow tufts -->
             <path d="M90 148 C89 170, 96 188, 108 197" stroke="#dfd3be" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.65" />
             <path d="M150 148 C151 170, 144 188, 132 197" stroke="#dfd3be" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.65" />
-            <path d="M107 166 C108 182, 112 195, 117 204" stroke="#e4dac8" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7" />
-            <path d="M133 166 C132 182, 128 195, 123 204" stroke="#e4dac8" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7" />
+            <path d="M107 166 C108 182, 112 195, 117 204" stroke="#dfd3be" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7" />
+            <path d="M133 166 C132 182, 128 195, 123 204" stroke="#dfd3be" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7" />
 
             <!-- Cast shadow on beard directly under the nose -->
             <ellipse cx="120" cy="144" rx="14.5" ry="5" fill="#c9baa1" opacity="0.58" />
 
-            <!-- Classic cute round Wichtel nose nestled into the beard -->
-            <ellipse cx="120" cy="133" rx="15.5" ry="12.5" fill="url(#noseGrad)" />
-            <ellipse cx="114.5" cy="128.5" rx="4.2" ry="2.6" fill="#fff4ec" opacity="0.72" />
+            <!-- Classic cute round Wichtel nose (solid base + layered shading) -->
+            <ellipse cx="120" cy="133" rx="15.5" ry="12.5" fill="#eea98b" />
+            <path d="M106 135
+                     C108 142, 114 145.5, 120 145.5
+                     C128.5 145.5, 135.5 139.9, 135.5 133
+                     C135.5 130.8, 134.8 128.8, 133.5 127
+                     C133 135.5, 126.5 141.5, 117.5 141.5
+                     C112.5 141.5, 108.5 139, 106 135 Z"
+                  fill="#d28365" opacity="0.52" />
+            <ellipse cx="114.5" cy="128.5" rx="4.4" ry="2.7" fill="#ffe7d8" opacity="0.8" />
 
-            <!-- Tall floppy red pointed hat (base tucked completely behind the cuff!) -->
+            <!-- Tall floppy red pointed hat (solid base + layered shading) -->
             <g class="wichtel-hat-top">
               <path d="M72 118
                        C74 72, 92 34, 126 20
                        C149 11, 169 22, 179 42
                        C171 39, 161 42, 152 49
                        C163 72, 168 96, 168 118 Z"
-                    fill="url(#hatGrad)" />
-              <!-- Soft fabric highlight & fold shading -->
-              <path d="M88 100 C92 68, 105 45, 128 31" stroke="#ff7d89" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.3" />
-              <path d="M150 52 C156 72, 159 92, 160 112" stroke="#6c0f19" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.22" />
+                    fill="#cb2334" />
+              <!-- Right-side fold shadow -->
+              <path d="M148 19
+                       C162 21, 172 29, 179 42
+                       C171 39, 161 42, 152 49
+                       C163 72, 168 96, 168 118 H148
+                       C150 94, 147 68, 137 44
+                       C132 32, 139 22, 148 19 Z"
+                    fill="#851420" opacity="0.48" />
+              <!-- Soft left curve highlight -->
+              <path d="M88 100 C92 68, 105 45, 128 31" stroke="#f2606e" stroke-width="4.2" stroke-linecap="round" fill="none" opacity="0.32" />
               <!-- Delicate golden Nordic star stitches -->
-              <g fill="#f8d57e" opacity="0.95">
+              <g fill="#f8d57e">
                 <path d="M116 58 L118 63 L123 64.5 L118 66 L116 71 L114 66 L109 64.5 L114 63 Z" />
                 <circle cx="139" cy="80" r="2.6" />
                 <circle cx="101" cy="84" r="2.2" />
                 <path d="M148 44 L149.4 47.6 L153 48.8 L149.4 50 L148 53.6 L146.6 50 L143 48.8 L146.6 47.6 Z" />
               </g>
               <!-- Fluffy cream pom-pom -->
-              <circle cx="181" cy="43" r="13" fill="url(#trimGrad)" />
-              <circle cx="177" cy="39" r="4.2" fill="#ffffff" opacity="0.72" />
+              <circle cx="181" cy="43" r="13" fill="#f8f1e4" />
+              <path d="M170 49 A13 13 0 0 0 193 38 A12 12 0 0 1 170 49 Z" fill="#e0d1b8" opacity="0.7" />
+              <circle cx="177" cy="39" r="4.2" fill="#ffffff" opacity="0.78" />
             </g>
 
-            <!-- Cozy arched knitted hat cuff hugging the beard & nose snugly -->
+            <!-- Cozy arched knitted hat cuff (solid base + layered shading) -->
             <path d="M67 119
                      C65 106, 75 97, 94 95
                      C108 93, 132 93, 146 95
@@ -1263,9 +1257,19 @@
                      C172 126, 162 128, 152 125
                      C138 121, 102 121, 88 125
                      C78 128, 68 126, 67 119 Z"
-                  fill="url(#trimGrad)" />
+                  fill="#f8f1e4" />
+            <path d="M67 115
+                     C67 117, 67 118, 67 119
+                     C68 126, 78 128, 88 125
+                     C102 121, 138 121, 152 125
+                     C162 128, 172 126, 173 119
+                     C173 118, 173 117, 173 115
+                     C171 120, 162 122, 152 119
+                     C138 115, 102 115, 88 119
+                     C78 122, 69 120, 67 115 Z"
+                  fill="#e1d3ba" opacity="0.55" />
             <!-- Soft vertical knit ribs for cozy wool texture -->
-            <g stroke="#d9cbb2" stroke-width="1.9" stroke-linecap="round" opacity="0.58">
+            <g stroke="#cbbba0" stroke-width="1.9" stroke-linecap="round" opacity="0.65">
               <line x1="80" y1="101" x2="79" y2="122" />
               <line x1="94" y1="98" x2="93" y2="120" />
               <line x1="108" y1="96" x2="108" y2="119" />
